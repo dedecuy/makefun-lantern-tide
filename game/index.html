@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — a fishing day</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="scene" width="1280" height="720"></canvas>
+
+  <header id="hud-top">
+    <div class="brand">
+      <h1>🏮 Lantern Tide</h1>
+      <p id="day-label">Day 1 · Dawn</p>
+    </div>
+    <div class="hud-stats">
+      <div class="stat" title="Fish landed today"><span class="stat-icon">🐟</span><b id="stat-catch">0</b><small>caught</small></div>
+      <div class="stat" title="Coins in your purse"><span class="stat-icon">🪙</span><b id="stat-coins">30</b><small>coins</small></div>
+      <div class="stat" title="Coins plus the unsold catch in your bucket"><span class="stat-icon">🧺</span><b id="stat-worth">30</b><small>day's worth</small></div>
+      <div class="stat clock" title="Time left in the fishing day">
+        <span class="stat-icon">☀️</span>
+        <div class="clock-bar"><div id="clock-fill"></div></div>
+        <small id="clock-label">dawn</small>
+      </div>
+    </div>
+    <nav class="hud-buttons">
+      <button id="btn-log" title="Catch log and collection (L)">📖 Log</button>
+      <button id="btn-shop" title="Sell the catch, buy bait and gear (B)">🏪 Shop</button>
+      <button id="btn-help" title="How to play (H)">❓ Help</button>
+      <button id="btn-mute" title="Sound on/off (M)">🔊</button>
+    </nav>
+  </header>
+
+  <aside id="quests" aria-label="Today's quests"></aside>
+
+  <div id="toast" role="status"></div>
+
+  <section id="fight-ui" hidden>
+    <div class="fight-head">
+      <span id="fight-name">Something big…</span>
+      <span id="fight-hint">Hold to reel · release when it surges · steer ← → against its run</span>
+    </div>
+    <div class="meter-row">
+      <label>Line tension</label>
+      <div class="meter tension"><div class="tension-zone"></div><div id="tension-fill"></div></div>
+      <span id="tension-word">steady</span>
+    </div>
+    <div class="meter-row">
+      <label>Distance</label>
+      <div class="meter distance"><div id="distance-fill"></div></div>
+      <span id="distance-word">far</span>
+    </div>
+    <div class="meter-row">
+      <label>Fish stamina</label>
+      <div class="meter stamina"><div id="stamina-fill"></div></div>
+      <span id="surge-word"></span>
+    </div>
+  </section>
+
+  <footer id="hud-bottom">
+    <div class="control-group" id="spot-tabs" role="tablist" aria-label="Fishing spot"></div>
+    <div class="control-group" id="bait-tabs" aria-label="Bait"></div>
+    <div id="cast-ui">
+      <div id="prompt">Hold <b>Space</b> or press-and-hold the water to charge your cast, release to throw.</div>
+      <div class="meter power" id="power-meter" hidden><div id="power-fill"></div><span class="power-sweet"></span></div>
+    </div>
+  </footer>
+
+  <section id="catch-card" class="panel" hidden>
+    <p class="catch-kicker" id="catch-kicker">Caught!</p>
+    <canvas id="catch-fish" width="420" height="190"></canvas>
+    <h2 id="catch-name">Copper Minnow</h2>
+    <p id="catch-meta">0.24 kg · Common · worth 4 coins</p>
+    <p id="catch-note"></p>
+    <button id="btn-keep" class="primary">Into the bucket 🧺</button>
+  </section>
+
+  <section id="panel" class="panel wide" hidden>
+    <div class="panel-head">
+      <h2 id="panel-title">Catch log</h2>
+      <button id="btn-close-panel" title="Close (Esc)">✕</button>
+    </div>
+    <div id="panel-body"></div>
+  </section>
+
+  <section id="title-card" class="panel" hidden>
+    <p class="catch-kicker">A quiet lake, one long day</p>
+    <h2>🏮 Lantern Tide</h2>
+    <p>Cast from the pier, read the bobber, and land what bites. Sell the
+       day's catch at the shop, buy better bait and gear, and chase the
+       rare fish that only rise at dusk and after dark.</p>
+    <ul class="howto">
+      <li>🎯 <b>Hold &amp; release</b> Space / mouse — charge and throw the cast. Farther casts reach deeper fish.</li>
+      <li>👀 <b>Watch the bobber</b> — nibbles tease; strike on the <b>!</b> to hook.</li>
+      <li>🎣 <b>Reel with care</b> — hold to reel, release through surges, steer ← → against the run. Red tension snaps the line.</li>
+      <li>🧺 <b>Log &amp; shop</b> — every catch is counted; sell it, upgrade, fish the next spot.</li>
+    </ul>
+    <button id="btn-start" class="primary">Start fishing 🎣</button>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
